@@ -18,7 +18,9 @@ void dijkstra(int src, std::vector<std::vector<Graph>>& g, int V){
     dist[src] = 0;
 
     
-    std::priority_queue<std::pair<int, int>, std::vector<std::pair<int, int>>, > pq;
+    std::priority_queue<std::pair<int, int>, std::vector<std::pair<int, int>>, std::greater<std::pair<int, int>>> pq;
+
+    
 
 }
 
