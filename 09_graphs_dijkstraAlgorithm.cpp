@@ -27,4 +27,6 @@ void dijkstra(int src, std::vector<std::vector<Graph>>& g, int V){
 int main(){
     int V = 6;
     std::vector<std::vector<Graph>> g(V);
+
+    return 0;
 }
