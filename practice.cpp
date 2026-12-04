@@ -1,59 +1,58 @@
 #include <iostream>
-using namespace std;
 
 void triangle_pattern(){
     int n = 4;
 
     for (int i=0; i<n; i++){
         for (int j=0; j<i+1; j++){
-            cout<<"*";
+            std::cout<<"*";
         }
-        cout<<endl;
+        std::cout<<std::endl;
     }
-    cout<<endl;
+    std::cout<<std::endl;
 
     for (int i=0; i<n; i++){
         for (int j=0; j<i+1; j++){
-            cout<<(i+1);
+            std::cout<<(i+1);
         }
-        cout<<endl;
+        std::cout<<std::endl;
     }
-    cout<<endl;
+    std::cout<<std::endl;
 
     char ch='A';
     for (int i=0; i<n; i++){
         for (int j=0; j<i+1; j++){
-            cout<<ch;
+            std::cout<<ch;
         }
-        cout<<endl;
+        std::cout<<std::endl;
         ch += 1;
     }
-    cout<<endl;
+    std::cout<<std::endl;
 
     for(int i =0; i<n; i++){
         for (int j=0; j<i+1; j++){
-            cout<<j+1;
+            std::cout<<j+1;
         }
-        cout<<endl;
+        std::cout<<std::endl;
     }
 
-    cout<<endl;
+    std::cout<<std::endl;
 
     for(int i=0; i<n; i++){
         for (int j=i+1; j>0; j--){
-            cout<<j;
+            std::cout<<j;
         }
-        cout<<endl;
+        std::cout<<std::endl;
     }
-    cout<<endl;
+    std::cout<<std::endl;
 
     int num = 1;
     for (int i=0; i<n; i++){
         for (int j=0; j<i+1; j++){
-            cout<<num;
+            std::cout<<num;
             num += 1;
         }
-        cout<<endl;
+        std::cout<<std::endl;
     }
 
     
@@ -66,7 +65,7 @@ void triangle_pattern(){
 int main(){
     triangle_pattern();
 
-    cout<<endl;
+    std::cout<<std::endl;
 
     int n = 145;
     int remainder;
@@ -77,7 +76,7 @@ int main(){
         n /= 10;
         reversed = (reversed * 10) + remainder;
     }
-    cout<<reversed;
+    std::cout<<reversed;
 
     return 0;
 }
