@@ -2,21 +2,43 @@
 #include <string>
 
 
+// bool isPalindrome(std::string& str){
+//     std::string rev = "";
+
+//     for(int i = str.length()-1; i>=0; i--){
+//         rev += str[i];
+//     }
+
+//     if(str == rev){
+//         return true;
+//     }
+//     return false;
+// }
+
 bool isPalindrome(std::string& str){
-    std::string rev = "";
+    std::string newstr = "";
 
-    for(int i = str.length()-1; i>=0; i--){
-        rev += str[i];
+    for(auto ch: str){
+        if(isalnum(ch)){
+            newstr += std::tolower(ch);
+        }
     }
 
-    if(str == rev){
-        return true;
+    int u = 0;
+    int v = newstr.length() - 1;
+
+    while(u < v){
+        if(newstr[u] != newstr[v]){
+            return false;
+        }
+        u++;
+        v--;
     }
-    return false;
+    return true;
 }
 
 int main(){
-    std::string str = "baba";
+    std::string str = "race a car";
 
     bool result = isPalindrome(str);
     
