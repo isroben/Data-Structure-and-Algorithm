@@ -1,7 +1,6 @@
 #include <iostream>
-#include <iostream>
 
-std::string longestPalindrome(std::string& str){
+std::string longestPalindromeBrute(std::string& str){
     int size = str.length();
     int st, end = -1;
     int maxLen = 0;
@@ -36,10 +35,14 @@ std::string longestPalindrome(std::string& str){
     return ans;
 }
 
+std::string longestPalindromeBetter(std::string& str){
+
+}
+
 int main(){
     std::string str = "babad";
 
-    std::cout << longestPalindrome(str) << std::endl;
+    std::cout << longestPalindromeBrute(str) << std::endl;
 
 
     return 0;
