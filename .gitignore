@@ -37,6 +37,7 @@ a.exe
 *.exe
 *.out
 *.app
+prog
 
 # debug information files
 *.dwo
