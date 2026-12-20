@@ -69,7 +69,7 @@ std::string longestPalindromeBetter(std::string& str){
 int main(){
     std::string str = "babbad";
 
-    std::cout << longestPalindromeBetter(str) << std::endl;
+    std::cout << longestPalindromeBrute(str) << std::endl;
 
 
     return 0;
