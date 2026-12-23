@@ -1,4 +1,6 @@
 #include <iostream>
+#include <vector>
+#include <string>
 
 std::string longestPalindromeBrute(std::string& str){
     int size = str.length();
@@ -66,10 +68,55 @@ std::string longestPalindromeBetter(std::string& str){
     return ans;
 }
 
+std::string longestPalindromeOptim(std::string& str){
+    std::vector<int> t;
+
+    t.push_back(-2);
+    t.push_back(-1);
+    
+    for(char c: str){
+        t.push_back(c);
+        t.push_back(-1);
+    }
+    t.push_back(-3);
+
+    int n = t.size();
+    std::vector<int> palindromeRadi(n, 0);
+    int centre=0, rightBoundry=0, maxLen=0, maxCentre=0;
+
+    for(int currIdx=1; currIdx<n-1; currIdx++){
+
+        int mirrorIndex = 2 * centre - currIdx;
+
+        if(currIdx < rightBoundry){
+            palindromeRadi[currIdx] = std::min(rightBoundry -currIdx, palindromeRadi[mirrorIndex]);
+        }
+
+        while(t[currIdx - palindromeRadi[currIdx] - 1] == t[currIdx + palindromeRadi[currIdx] + 1]){
+            palindromeRadi[currIdx]++;
+        }
+
+        if((palindromeRadi[currIdx] + currIdx) > rightBoundry){
+            centre = currIdx;
+            rightBoundry = currIdx + palindromeRadi[currIdx];
+        }
+
+        if(palindromeRadi[currIdx] > maxLen){
+            maxLen = palindromeRadi[currIdx];
+            maxCentre = currIdx;
+        }
+        
+    }
+    int start = (maxCentre - maxLen) / 2; 
+
+    return str.substr(start, maxLen);
+
+}
+
 int main(){
     std::string str = "babbad";
 
-    std::cout << longestPalindromeBrute(str) << std::endl;
+    std::cout << longestPalindromeOptim(str) << std::endl;
 
 
     return 0;
