@@ -43,3 +43,7 @@ prog
 *.dwo
 
 .vscode/
+
+
+.idea/
+prog
