@@ -84,7 +84,7 @@ std::string longestPalindromeOptim(std::string& str){
     std::vector<int> palindromeRadi(n, 0);
     int centre=0, rightBoundry=0, maxLen=0, maxCentre=0;
 
-    for(int currIdx=1; currIdx<n-1; currIdx++){
+    for(int currIdx=1; currIdx<n-1 && (n-currIdx < maxLen); currIdx++){
 
         int mirrorIndex = 2 * centre - currIdx;
 
@@ -92,6 +92,8 @@ std::string longestPalindromeOptim(std::string& str){
             palindromeRadi[currIdx] = std::min(rightBoundry -currIdx, palindromeRadi[mirrorIndex]);
         }
 
+        // Equivalent of left = right = currIdx;
+        // if t[left-1] == t[right+1] --> P[currIdx]++; left--; right++;
         while(t[currIdx - palindromeRadi[currIdx] - 1] == t[currIdx + palindromeRadi[currIdx] + 1]){
             palindromeRadi[currIdx]++;
         }
