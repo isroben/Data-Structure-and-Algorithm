@@ -3,6 +3,7 @@
 #include <string>
 #include <unordered_set>
 #include <algorithm>
+#include <cmath>
 
 int longestSubstringBrute(const std::string& str){
     int size = str.length();
@@ -37,6 +38,25 @@ int longestSubstringBetter(const std::string& str){
         maxLen = std::max(maxLen, right-left+1);
     }
     return maxLen;
+}
+
+int lengthOfLongestSubstring(const std::string& str) {
+    std::array<int, 128> seenCharacters{};
+
+    int left = 0;
+    int longestSubString = 0;
+    const int length = static_cast<int>(str.size());
+
+    for(int right = 0; (right<length) && (length-left>longestSubString); ++right){
+        const auto character = static_cast<unsigned char>(str[right]);
+
+        left = std::max(left, seenCharacters[character]);
+
+        seenCharacters[character] = right + 1;
+
+        longestSubString = std::max(longestSubString, right-left+1);
+    }
+    return longestSubString;
 }
 
 int main(){
